@@ -250,21 +250,36 @@ export default function App() {
                 <Box title="Питание">
                   <Row wrap>
                     <Button onClick={() => toggleDaily("nutritionContainers")}>{db.daily.nutritionContainers ? "✅ Контейнеры готовы" : "⬜ Контейнеры готовы"}</Button>
-                    <Button kind="ghost" onClick={() => alert("Шаблон на завтра:
+                    <Button
+  kind="ghost"
+  onClick={() =>
+    alert(`Шаблон на завтра:
 — Белок: курица/яйца/рыба
 — Углеводы: рис/греча
 — Овощи
-— Перекусы: творог/банан/орехи")}>Сгенерировать меню</Button>
+— Перекусы: творог/банан/орехи`)
+  }
+>
+  Сгенерировать меню
+</Button>
                   </Row>
                 </Box>
                 <Box title="Тренировка">
                   <Row wrap>
                     <Button onClick={() => toggleDaily("workout")}>{db.daily.workout ? "✅ Сделал 20+ мин" : "⬜ Сделал 20+ мин"}</Button>
-                    <Button kind="ghost" onClick={() => alert("Быстрый комплекс (3 круга):
+                    <Button
+  kind="ghost"
+  onClick={() =>
+    alert(`Быстрый комплекс (3 круга):
 10 подтягиваний (с резинкой)
 20 отжиманий
 30 приседаний
-1 мин планка")}>Быстрый комплекс</Button>
+1 мин планка`)
+  }
+>
+  Быстрый комплекс
+</Button>
+
                   </Row>
                 </Box>
                 <Box title="Фокус и дофамин">
@@ -508,8 +523,8 @@ export default function App() {
               const snap = JSON.stringify(db);
               try { localStorage.setItem(LS_KEY, snap); const back = localStorage.getItem(LS_KEY) || ""; logs.push(back === snap ? "✅ Сохранение/загрузка" : "❌ Сохранение/загрузка"); } catch { logs.push("❌ LocalStorage недоступен"); }
               const d = { ...db.daily }; const fields: (keyof Daily)[] = ["sleepBeforeMidnight", "workout", "nutritionContainers", "mainTaskDone", "socialLimit", "pornFree"]; const before = fields.filter((k) => d[k]).length; const after = fields.filter((k) => (k === "sleepBeforeMidnight" ? true : d[k])).length; logs.push(before !== after ? "✅ Баллы дня реагируют" : "❌ Баллы дня не меняются");
-              alert(logs.join("
-"));
+              alert(logs.join("\n"));
+
             }}>⚙️ Запустить самопроверку</Button>
           </Box>
         )}
